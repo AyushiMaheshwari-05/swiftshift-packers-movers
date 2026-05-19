@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SwiftShift Packers & Movers — Reliable home shifting, office relocation, and vehicle transport services across India. Get a free quote today." />
+  <meta name="keywords" content="packers and movers, home shifting, office relocation, vehicle transport, loading unloading, storage, India" />
+  <meta name="author" content="SwiftShift Packers & Movers" />
+  <meta property="og:title" content="SwiftShift Packers & Movers" />
+  <meta property="og:description" content="Professional moving services across India. Safe, fast, affordable." />
+  <meta property="og:type" content="website" />
+  <title>SwiftShift Packers & Movers | Trusted Moving Services Across India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ──────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink:     #0f0e0c;
+      --cream:   #f5f0e8;
+      --orange:  #e8500a;
+      --orange2: #ff7034;
+      --steel:   #1e2d3d;
+      --muted:   #6b6660;
+      --line:    rgba(15,14,12,0.1);
+      --r: 14px;
+      --nav-h: 68px;
+      --ease: cubic-bezier(0.22,1,0.36,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    input, select, textarea, button { font-family: inherit; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ─── NAV ───────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 clamp(1.25rem,5vw,3rem);
+      background: rgba(245,240,232,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,.08); }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      display: flex; align-items: center; gap: .45rem;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      margin-left: auto;
+    }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--muted);
+      position: relative; padding-bottom: 2px;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--orange);
+      transition: width .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      margin-left: 1.5rem;
+      background: var(--orange); color: #fff !important;
+      padding: .5rem 1.25rem; border-radius: 100px;
+      font-size: .88rem; font-weight: 500;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--orange2); transform: translateY(-1px); }
+
+    /* hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--cream); border-bottom: 1px solid var(--line);
+      padding: 1.5rem clamp(1.25rem,5vw,3rem) 2rem; z-index: 99;
+      flex-direction: column; gap: 1.25rem;
+      transform: translateY(-10px); opacity: 0;
+      transition: opacity .3s, transform .3s var(--ease);
+    }
+    .mobile-menu.open { display: flex; opacity: 1; transform: translateY(0); }
+    .mobile-menu a { font-size: 1.05rem; font-weight: 500; color: var(--ink); padding: .5rem 0; border-bottom: 1px solid var(--line); }
+    .mobile-menu a:last-child { border: none; }
+
+    /* ─── HERO ──────────────────────────────────────── */
+    #hero {
+      min-height: 100vh; padding-top: var(--nav-h);
+      display: grid; place-items: center;
+      background: var(--steel);
+      position: relative; overflow: hidden;
+    }
+    /* animated grid bg */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridShift 20s linear infinite;
+    }
+    @keyframes gridShift { to { background-position: 60px 60px; } }
+    /* orange glow orb */
+    #hero::after {
+      content: '';
+      position: absolute; top: -120px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,80,10,.35) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:.7;} 50%{transform:scale(1.15);opacity:1;} }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1160px; width: 100%;
+      padding: clamp(3rem,8vw,7rem) clamp(1.25rem,5vw,3rem);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(232,80,10,.15); border: 1px solid rgba(232,80,10,.3);
+      color: var(--orange2); font-size: .8rem; font-weight: 500;
+      padding: .35rem .85rem; border-radius: 100px; margin-bottom: 1.5rem;
+      animation: fadeUp .6s var(--ease) both;
+    }
+    .hero-badge::before { content: '●'; font-size: .55rem; animation: blink 1.4s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.5vw, 5rem);
+      color: #fff; line-height: 1.08; margin-bottom: 1.25rem;
+      animation: fadeUp .7s .1s var(--ease) both;
+    }
+    .hero-title em { font-style: normal; color: var(--orange2); }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,.6); line-height: 1.65;
+      max-width: 480px; margin-bottom: 2.5rem;
+      animation: fadeUp .7s .2s var(--ease) both;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .3s var(--ease) both; }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: .85rem 2rem; border-radius: 100px;
+      font-weight: 500; font-size: .95rem;
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 8px 30px rgba(232,80,10,.4);
+    }
+    .btn-primary:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,80,10,.5); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.85);
+      padding: .85rem 2rem; border-radius: 100px;
+      font-weight: 400; font-size: .95rem;
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: border-color .25s, color .25s, background .25s;
+    }
+    .btn-outline:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,.07); }
+
+    /* hero stats card */
+    .hero-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(10px);
+      border-radius: var(--r);
+      padding: 2.25rem;
+      animation: fadeUp .8s .25s var(--ease) both;
+    }
+    .hero-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .stat-item { }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-num span { color: var(--orange2); }
+    .stat-label { font-size: .82rem; color: rgba(255,255,255,.5); margin-top: .3rem; }
+    .truck-anim {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .truck-icon {
+      width: 52px; height: 52px; background: var(--orange);
+      border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+      animation: truckBounce 2s ease-in-out infinite;
+    }
+    @keyframes truckBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .truck-text p:first-child { font-weight: 500; color: #fff; font-size: .92rem; }
+    .truck-text p:last-child { font-size: .8rem; color: rgba(255,255,255,.45); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── TRUST STRIP ───────────────────────────────── */
+    .trust-strip {
+      background: var(--orange);
+      padding: .85rem clamp(1.25rem,5vw,3rem);
+      display: flex; align-items: center; justify-content: center;
+      gap: clamp(1.5rem,5vw,4rem); flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .88rem; font-weight: 500; color: #fff;
+    }
+    .trust-item svg { width: 18px; height: 18px; opacity: .9; }
+
+    /* ─── SECTION SHELL ─────────────────────────────── */
+    section { padding: clamp(4rem,9vw,8rem) clamp(1.25rem,5vw,3rem); }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .78rem; font-weight: 500; color: var(--orange);
+      text-transform: uppercase; letter-spacing: .12em; margin-bottom: .85rem;
+    }
+    .section-tag::before { content: ''; display: block; width: 22px; height: 2px; background: var(--orange); }
+    .section-title { font-size: clamp(2rem,4vw,3.2rem); margin-bottom: 1rem; }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 520px; line-height: 1.65; }
+
+    /* ─── SERVICES ──────────────────────────────────── */
+    #services { background: #fff; }
+    .services-head { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,300px),1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.09); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 54px; height: 54px; border-radius: 12px;
+      background: rgba(232,80,10,.1); display: grid; place-items: center;
+      margin-bottom: 1.25rem; transition: background .3s;
+    }
+    .service-card:hover .service-icon { background: var(--orange); }
+    .service-icon svg { width: 26px; height: 26px; stroke: var(--orange); transition: stroke .3s; }
+    .service-card:hover .service-icon svg { stroke: #fff; }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+    .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .service-tag {
+      margin-top: 1.25rem; display: inline-block;
+      font-size: .78rem; font-weight: 500; color: var(--orange);
+      background: rgba(232,80,10,.1); padding: .3rem .75rem; border-radius: 100px;
+    }
+
+    /* ─── HOW IT WORKS ──────────────────────────────── */
+    #how { background: var(--cream); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,220px),1fr));
+      gap: 0; margin-top: 3.5rem; position: relative;
+    }
+    .step-card { padding: 2rem 1.5rem; position: relative; }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800;
+      color: rgba(232,80,10,.12); line-height: 1; margin-bottom: .75rem;
+    }
+    .step-card h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+    .step-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .step-connector {
+      position: absolute; top: 2.8rem; left: calc(100% - 12px);
+      width: 24px; height: 2px; background: var(--orange); z-index: 1;
+    }
+
+    /* ─── WHY US ────────────────────────────────────── */
+    #why { background: var(--steel); }
+    #why .section-title { color: #fff; }
+    #why .section-sub { color: rgba(255,255,255,.5); }
+    #why .section-tag { color: var(--orange2); }
+    #why .section-tag::before { background: var(--orange2); }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      margin-top: 3.5rem; align-items: center;
+    }
+    .why-features { display: flex; flex-direction: column; gap: 1.25rem; }
+    .why-feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px; padding: 1.25rem;
+      transition: background .3s;
+    }
+    .why-feat:hover { background: rgba(255,255,255,.09); }
+    .why-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(232,80,10,.2); display: grid; place-items: center;
+    }
+    .why-icon svg { width: 20px; height: 20px; stroke: var(--orange2); }
+    .why-feat-text h4 { font-size: 1rem; color: #fff; margin-bottom: .3rem; }
+    .why-feat-text p { font-size: .87rem; color: rgba(255,255,255,.45); line-height: 1.55; }
+    .why-visual {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--r); padding: 2rem;
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .rating-big {
+      text-align: center; padding: 1.5rem;
+      background: rgba(232,80,10,.1); border-radius: 10px;
+    }
+    .rating-big .num { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: #fff; }
+    .stars { color: #fbbf24; font-size: 1.3rem; letter-spacing: 3px; margin: .3rem 0; }
+    .rating-big p { font-size: .82rem; color: rgba(255,255,255,.45); }
+    .review-card {
+      background: rgba(255,255,255,.06); border-radius: 10px; padding: 1rem;
+    }
+    .review-card p { font-size: .88rem; color: rgba(255,255,255,.7); line-height: 1.5; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: .65rem; margin-top: .75rem; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--orange); display: grid; place-items: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: .85rem; color: #fff;
+    }
+    .review-author-info p:first-child { font-size: .88rem; font-weight: 500; color: #fff; }
+    .review-author-info p:last-child { font-size: .77rem; color: rgba(255,255,255,.4); }
+
+    /* ─── CONTACT ───────────────────────────────────── */
+    #contact { background: #fff; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; margin-top: 3rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-detail {
+      display: flex; gap: .85rem; align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(232,80,10,.1); display: grid; place-items: center;
+    }
+    .contact-detail-icon svg { width: 20px; height: 20px; stroke: var(--orange); }
+    .contact-detail h4 { font-size: .92rem; font-weight: 500; margin-bottom: .15rem; }
+    .contact-detail p { font-size: .88rem; color: var(--muted); }
+
+    /* form */
+    .form-card {
+      background: var(--cream); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 2.25rem;
+    }
+    .form-card h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+    .form-card > p { font-size: .88rem; color: var(--muted); margin-bottom: 1.75rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .field label { font-size: .82rem; font-weight: 500; color: var(--ink); }
+    .field input,
+    .field select {
+      background: #fff; border: 1.5px solid var(--line);
+      border-radius: 10px; padding: .7rem 1rem;
+      font-size: .92rem; color: var(--ink);
+      transition: border-color .25s, box-shadow .25s; outline: none;
+      appearance: none;
+    }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236b6660' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--orange); box-shadow: 0 0 0 4px rgba(232,80,10,.1);
+    }
+    .field input::placeholder { color: #bbb; }
+    .field .req { color: var(--orange); }
+    .submit-btn {
+      width: 100%; background: var(--orange); color: #fff;
+      border: none; border-radius: 100px; padding: .9rem 2rem;
+      font-size: .97rem; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 8px 24px rgba(232,80,10,.3);
+    }
+    .submit-btn:hover { background: var(--orange2); transform: translateY(-1px); box-shadow: 0 12px 32px rgba(232,80,10,.4); }
+    .submit-btn:active { transform: translateY(0); }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: .75rem; }
+
+    /* toast */
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: #22c55e; color: #fff;
+      padding: 1rem 1.5rem; border-radius: 12px;
+      font-size: .92rem; font-weight: 500;
+      display: flex; align-items: center; gap: .6rem;
+      transform: translateY(20px); opacity: 0;
+      transition: all .4s var(--ease); z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    footer {
+      background: var(--ink); color: rgba(255,255,255,.6);
+      padding: clamp(3rem,6vw,5rem) clamp(1.25rem,5vw,3rem) 1.5rem;
+    }
+    .footer-grid {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand .nav-logo { color: #fff; margin-bottom: 1rem; font-size: 1.2rem; }
+    .footer-brand p { font-size: .88rem; line-height: 1.65; max-width: 240px; }
+    .footer-socials { display: flex; gap: .6rem; margin-top: 1.25rem; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,.07); display: grid; place-items: center;
+      transition: background .25s;
+    }
+    .social-btn:hover { background: var(--orange); }
+    .social-btn svg { width: 16px; height: 16px; fill: rgba(255,255,255,.7); }
+    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 1rem; color: #fff; margin-bottom: 1rem; }
+    .footer-col ul { display: flex; flex-direction: column; gap: .6rem; }
+    .footer-col li a { font-size: .88rem; transition: color .2s; }
+    .footer-col li a:hover { color: var(--orange2); }
+    .footer-bottom {
+      max-width: 1160px; margin: 1.5rem auto 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: .82rem; flex-wrap: wrap; gap: .75rem;
+    }
+    .footer-bottom a { color: var(--orange2); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+      .hero-sub, .hero-badge { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .burger { display: flex; margin-left: auto; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .trust-strip { gap: 1rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-connector { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo" aria-label="SwiftShift home">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="#E8500A"/>
+        <path d="M4 17h12v3H4zM4 13h12v3H4zM19 13h5v7h-5z" fill="#fff" opacity=".9"/>
+        <circle cx="8" cy="21" r="2" fill="#fff"/>
+        <circle cx="21" cy="21" r="2" fill="#fff"/>
+        <path d="M16 14l3-1v4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Swift<span>Shift</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact" class="nav-cta">Get Free Quote</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#how" onclick="closeMenu()">How It Works</a>
+    <a href="#why" onclick="closeMenu()">Why Us</a>
+    <a href="#contact" onclick="closeMenu()" style="color:var(--orange);font-weight:600;">Get Free Quote →</a>
+  </div>
+
+  <!-- ═══ HERO ══════════════════════════════════════════ -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Currently serving 50+ cities</div>
+        <h1 class="hero-title" id="hero-title">Move Smarter,<br/><em>Live Better.</em></h1>
+        <p class="hero-sub">Professional packers & movers with 15+ years of experience. We handle your belongings like our own — safely, swiftly, and with zero stress.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.62A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+            Get Free Quote
+          </a>
+          <a href="#services" class="btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Our Services
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card" role="region" aria-label="Company statistics">
+        <div class="hero-card-grid">
+          <div class="stat-item">
+            <div class="stat-num">15<span>+</span></div>
+            <div class="stat-label">Years of Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50<span>k+</span></div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50<span>+</span></div>
+            <div class="stat-label">Cities Covered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">99<span>%</span></div>
+            <div class="stat-label">On-time Delivery</div>
+          </div>
+        </div>
+        <div class="truck-anim">
+          <div class="truck-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="truck-text">
+            <p>Live tracking available</p>
+            <p>Know where your belongings are, always</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRUST STRIP ═══════════════════════════════════ -->
+  <div class="trust-strip" role="list" aria-label="Trust indicators">
+    <div class="trust-item" role="listitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      100% Insured Goods
+    </div>
+    <div class="trust-item" role="listitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      Zero Hidden Charges
+    </div>
+    <div class="trust-item" role="listitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      24/7 Customer Support
+    </div>
+    <div class="trust-item" role="listitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      GPS Tracked Vehicles
+    </div>
+  </div>
+
+  <!-- ═══ SERVICES ══════════════════════════════════════ -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="section-inner">
+      <div class="services-head reveal">
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title" id="services-title">Services Built<br/>Around You</h2>
+        <p class="section-sub">From a single room to an entire office — we have the right team, tools, and expertise for every move.</p>
+      </div>
+      <div class="services-grid">
+
+        <article class="service-card reveal" aria-labelledby="svc1">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 id="svc1">Home Shifting</h3>
+          <p>Complete household relocation including furniture disassembly, premium packing, transit insurance, and careful unpacking at your new home.</p>
+          <span class="service-tag">Most Popular</span>
+        </article>
+
+        <article class="service-card reveal" aria-labelledby="svc2">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <h3 id="svc2">Office Relocation</h3>
+          <p>Minimal downtime, maximum efficiency. We move your office equipment, servers, furniture, and records securely over a weekend.</p>
+          <span class="service-tag">Corporate Plan</span>
+        </article>
+
+        <article class="service-card reveal" aria-labelledby="svc3">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 id="svc3">Vehicle Transport</h3>
+          <p>Bike and car transportation via enclosed or open carriers with door-to-door delivery, GPS tracking, and full damage coverage.</p>
+          <span class="service-tag">Door-to-Door</span>
+        </article>
+
+        <article class="service-card reveal" aria-labelledby="svc4">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3 id="svc4">Packing & Unpacking</h3>
+          <p>Professional packing using bubble wrap, corrugated sheets, foam rolls, and wooden crates for fragile, valuable, and oversized items.</p>
+          <span class="service-tag">Add-on Available</span>
+        </article>
+
+        <article class="service-card reveal" aria-labelledby="svc5">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          </div>
+          <h3 id="svc5">Warehouse Storage</h3>
+          <p>Short- and long-term climate-controlled storage units with 24/7 CCTV surveillance. Flexible plans from 1 week to 12 months.</p>
+          <span class="service-tag">Flexible Plans</span>
+        </article>
+
+        <article class="service-card reveal" aria-labelledby="svc6">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <h3 id="svc6">International Moving</h3>
+          <p>End-to-end international relocation: customs documentation, freight forwarding, and coordinated delivery to 30+ countries worldwide.</p>
+          <span class="service-tag">Global Network</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ══════════════════════════════════ -->
+  <section id="how" aria-labelledby="how-title">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center; max-width:600px; margin: 0 auto 1rem;">
+        <div class="section-tag" style="justify-content:center;">The Process</div>
+        <h2 class="section-title" id="how-title">Simple Steps,<br/>Seamless Move</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">01</div>
+          <h3>Request a Quote</h3>
+          <p>Fill our quick form with your move details. We'll call you back within 30 minutes with a transparent price estimate.</p>
+          <div class="step-connector" aria-hidden="true"></div>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">02</div>
+          <h3>Survey & Plan</h3>
+          <p>Our expert visits your home or office to assess items, create a detailed plan, and confirm the final quote.</p>
+          <div class="step-connector" aria-hidden="true"></div>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">03</div>
+          <h3>Pack & Load</h3>
+          <p>Our trained crew arrives on move day, packs everything safely, and loads into GPS-tracked vehicles.</p>
+          <div class="step-connector" aria-hidden="true"></div>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">04</div>
+          <h3>Deliver & Settle</h3>
+          <p>We deliver, unload, and help arrange your furniture. You inspect, we handle any concerns — guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WHY US ═════════════════════════════════════════ -->
+  <section id="why" aria-labelledby="why-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">Why SwiftShift</div>
+        <h2 class="section-title" id="why-title">We're Not Just Movers.<br/>We're Partners.</h2>
+        <p class="section-sub">Every decision we make — from hiring to packing material — is with your peace of mind at the center.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-features reveal">
+          <div class="why-feat">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="why-feat-text">
+              <h4>Full Transit Insurance</h4>
+              <p>Every item is insured against loss, theft, or damage — no extra cost, no paperwork hassle for you.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="why-feat-text">
+              <h4>Trained, Verified Crew</h4>
+              <p>Every team member is background-checked, uniformed, and trained in professional handling techniques.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <div class="why-feat-text">
+              <h4>Transparent Pricing</h4>
+              <p>The price we quote is the price you pay. No hidden fees, no fuel surcharges, no surprise invoices.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="why-feat-text">
+              <h4>Live GPS Tracking</h4>
+              <p>Track your shipment in real-time through our app or receive SMS updates at every checkpoint.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-visual reveal">
+          <div class="rating-big">
+            <div class="num">4.9</div>
+            <div class="stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+            <p>Based on 12,000+ verified reviews</p>
+          </div>
+          <div class="review-card">
+            <p>"SwiftShift handled our 3BHK move from Delhi to Bangalore perfectly. Not a single item broken, delivered on time. Will use again!"</p>
+            <div class="review-author">
+              <div class="avatar" aria-hidden="true">R</div>
+              <div class="review-author-info">
+                <p>Ravi Sharma</p>
+                <p>Home Shifting · Delhi → Bangalore</p>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <p>"Office relocation done in 2 days with zero business disruption. The team was professional and incredibly careful with our servers."</p>
+            <div class="review-author">
+              <div class="avatar" aria-hidden="true">P</div>
+              <div class="review-author-info">
+                <p>Priya Menon</p>
+                <p>Office Relocation · Mumbai</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ════════════════════════════════════════ -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-tag">Contact Us</div>
+        <h2 class="section-title" id="contact-title">Get Your Free Quote<br/>in 30 Minutes</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p style="color:var(--muted);line-height:1.65;max-width:340px;">Fill the form or reach us directly. Our move consultants are ready to plan your perfect relocation.</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.62A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+            </div>
+            <div>
+              <h4>Call Us</h4>
+              <p><a href="tel:+911800123456" style="color:var(--orange);">1800-123-4567</a> (Toll Free)</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:hello@swiftshift.in" style="color:var(--orange);">hello@swiftshift.in</a></p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Head Office</h4>
+              <p>42 Transport Nagar, Jaipur, Rajasthan 302013</p>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 8:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card reveal" role="region" aria-labelledby="form-title">
+          <h3 id="form-title">Request a Callback</h3>
+          <p>We'll get back to you within 30 minutes with a customised quote.</p>
+          <form id="quoteForm" novalidate aria-label="Quote request form">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Ramesh Kumar" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" pattern="[0-9+\s\-()]{7,15}" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="from-city">Moving From <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="from-city" name="from_city" placeholder="Delhi" required />
+              </div>
+              <div class="field">
+                <label for="to-city">Moving To <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="to-city" name="to_city" placeholder="Bangalore" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="service">Service Required <span class="req" aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>— Select a service —</option>
+                <option value="home-shifting">Home Shifting</option>
+                <option value="office-relocation">Office Relocation</option>
+                <option value="vehicle-transport">Vehicle Transport</option>
+                <option value="packing-unpacking">Packing &amp; Unpacking Only</option>
+                <option value="warehouse-storage">Warehouse Storage</option>
+                <option value="international-moving">International Moving</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="move-date">Preferred Move Date</label>
+              <input type="date" id="move-date" name="move_date" min="" />
+            </div>
+            <button type="submit" class="submit-btn" aria-label="Submit quote request">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Get My Free Quote
+            </button>
+            <p class="form-note">🔒 Your information is safe and never shared with third parties.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo" style="color:#fff;" aria-label="SwiftShift home">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:24px;height:24px;">
+            <rect width="28" height="28" rx="7" fill="#E8500A"/>
+            <path d="M4 17h12v3H4zM4 13h12v3H4zM19 13h5v7h-5z" fill="#fff" opacity=".9"/>
+            <circle cx="8" cy="21" r="2" fill="#fff"/>
+            <circle cx="21" cy="21" r="2" fill="#fff"/>
+          </svg>
+          Swift<span>Shift</span>
+        </a>
+        <p>India's most trusted packers & movers. Serving 50+ cities with care, safety, and a smile since 2009.</p>
+        <div class="footer-socials" aria-label="Social media links">
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul role="list">
+          <li><a href="#services">Home Shifting</a></li>
+          <li><a href="#services">Office Relocation</a></li>
+          <li><a href="#services">Vehicle Transport</a></li>
+          <li><a href="#services">Storage Solutions</a></li>
+          <li><a href="#services">International Moving</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul role="list">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Help</h4>
+        <ul role="list">
+          <li><a href="#">Moving Checklist</a></li>
+          <li><a href="#">Packing Tips</a></li>
+          <li><a href="#">Insurance FAQ</a></li>
+          <li><a href="#">Track Your Move</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 SwiftShift Packers & Movers Pvt. Ltd. All rights reserved.</p>
+      <p>Made with ❤️ in India · <a href="#">Terms</a> · <a href="#">Privacy</a></p>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    ✅ Quote request sent! We'll call you within 30 mins.
+  </div>
+
+  <!-- ═══ SCRIPTS ═══════════════════════════════════════ -->
+  <script>
+    /* ---------- NAV SCROLL ---------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ---------- BURGER MENU ---------- */
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      const isOpen = burger.classList.toggle('open');
+      burger.setAttribute('aria-expanded', isOpen);
+      mobileMenu.classList.toggle('open', isOpen);
+    });
+    function closeMenu() {
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
+    });
+
+    /* ---------- SCROLL REVEAL ---------- */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      revealObserver.observe(el);
+    });
+
+    /* ---------- DATE MIN ---------- */
+    const dateInput = document.getElementById('move-date');
+    if (dateInput) {
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+    }
+
+    /* ---------- FORM SUBMIT ---------- */
+    const form = document.getElementById('quoteForm');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(el => {
+        el.style.borderColor = '';
+        if (!el.value.trim()) {
+          el.style.borderColor = '#ef4444';
+          valid = false;
+        }
+      });
+      if (!valid) {
+        const first = form.querySelector('[required]:not([value]),[required][value=""]');
+        if (first) first.focus();
+        return;
+      }
+      // Simulate submission
+      const btn = form.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Get My Free Quote`;
+        form.reset();
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+      }, 1200);
+    });
+
+    /* ---------- COUNTER ANIMATION ---------- */
+    function animateCounters() {
+      document.querySelectorAll('.stat-num').forEach(el => {
+        const text = el.textContent;
+        const match = text.match(/(\d+)/);
+        if (!match) return;
+        const target = parseInt(match[1]);
+        const suffix = text.replace(match[1], '');
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = Math.round(current) + suffix;
+          if (current >= target) clearInterval(timer);
+        }, 20);
+      });
+    }
+    const heroObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { animateCounters(); heroObserver.disconnect(); }
+    }, { threshold: .5 });
+    const heroCard = document.querySelector('.hero-card');
+    if (heroCard) heroObserver.observe(heroCard);
+  </script>
+</body>
+</html>
